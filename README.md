@@ -20,15 +20,25 @@ A modern, dynamic, and responsive dashboard built to track, analyze, and visuali
 
 ## 🚀 How to Run Locally
 
-Because the application is entirely client-side, running it is incredibly simple. No Node.js, Python, or database installation is required.
+You can run this project locally in your browser without any complex backend setup. Follow these steps:
 
-1. **Clone or Download the Repository:** Ensure you have all the files (`index.html`, `style.css`, and `script.js`) in the same folder.
-2. **Open the App:** Simply double-click on `index.html` to open it in any modern web browser (Google Chrome, Firefox, Edge, Safari).
-3. **Login:** 
-   If prompted to log in to the administrator portal, use the default credentials:
-   - **Email:** `admin@gmail.com`
-   - **Password:** `1234`
-4. **Start Adding Data:** Navigate to the "Add Student" page to create your first records. The Dashboard and Analytics pages will automatically populate as you add data!
+### Option 1: Direct File Open
+1. **Clone the Repository:**
+   ```bash
+   git clone https://github.com/animesh-1121/micro-Student-Performance-Analysis-Dashboard-SPAD-.git
+   cd micro-Student-Performance-Analysis-Dashboard-SPAD-
+   ```
+2. **Open the App:** Locate the `index.html` file in your file explorer and double-click it to open it in your default web browser.
+
+### Option 2: Using VS Code Live Server (Recommended)
+1. Open the cloned folder in Visual Studio Code.
+2. Install the **Live Server** extension if you haven't already.
+3. Right-click on `index.html` and select **Open with Live Server**.
+
+### 🔐 Default Administrator Login
+If prompted to log in to the administrator portal, use the following default mock credentials:
+- **Email:** `admin@gmail.com`
+- **Password:** `1234`
 
 ## 🛠️ Technology Stack
 
