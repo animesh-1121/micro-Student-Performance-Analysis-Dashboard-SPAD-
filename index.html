@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Performance Analysis Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>SPAD</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="#" class="nav-link active" data-page="dashboard">📊 Dashboard</a></li>
+                    <li><a href="#" class="nav-link" data-page="add-student">➕ Add Student</a></li>
+                    <li><a href="#" class="nav-link" data-page="view-students">👥 View Students</a></li>
+                    <li><a href="#" class="nav-link" data-page="analytics">🔍 Analytics</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Navbar -->
+            <header class="navbar">
+                <h1 class="page-title">Student Performance Analysis Dashboard</h1>
+                <div class="nav-actions">
+                    <button id="logoutBtn" class="btn-ghost" style="display:none;">Logout</button>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <div class="content-area">
+                <!-- Dashboard Page -->
+                <section id="dashboard" class="page active">
+                    <div class="dashboard-header">
+                        <h2>Dashboard</h2>
+                        <p>Performance Analytics Overview</p>
+                    </div>
+
+                    <div class="stats-container">
+                        <div class="stat-card">
+                            <div class="stat-label">Total Students</div>
+                            <div class="stat-value" id="totalStudents">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Average Marks</div>
+                            <div class="stat-value" id="avgScore">0%</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Topper Name</div>
+                            <div class="stat-value" id="topperName">N/A</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Weak Students</div>
+                            <div class="stat-value" id="weakStudents">0</div>
+                        </div>
+                    </div>
+
+                    <div class="charts-container" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div class="chart-box">
+                            <h3>Subject-wise Marks Distribution</h3>
+                            <canvas id="subjectChart"></canvas>
+                        </div>
+
+                        <div class="chart-box">
+                            <h3>Grade Distribution</h3>
+                            <canvas id="gradeChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="charts-container" style="margin-top: 20px;">
+                        <div class="chart-box" style="width: 100%;">
+                            <h3>Performance Trend</h3>
+                            <canvas id="trendChart"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Add Student Page -->
+                <section id="add-student" class="page">
+                    <div class="form-header">
+                        <h2>Add New Student</h2>
+                        <p>Enter student details below</p>
+                    </div>
+
+                    <form id="studentForm" class="student-form">
+                        <div class="form-group">
+                            <label for="studentName">Student Name</label>
+                            <input type="text" id="studentName" name="name" required placeholder="Enter full name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="rollNumber">Roll Number</label>
+                            <input type="text" id="rollNumber" name="rollNumber" required placeholder="Enter roll number">
+                        </div>
+
+                        <div class="form-row" id="subjectsContainer">
+                            <!-- Dynamic subjects will be injected here -->
+                        </div>
+
+                        <div style="display:flex; gap:0.75rem; align-items:center; margin-bottom:1rem;">
+                            <button type="button" id="addSubjectBtn" class="btn">+ Add Subject</button>
+                            <div class="muted" style="font-size:0.9rem;">You can add multiple subjects</div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" id="submitBtn">Add Student</button>
+                    </form>
+
+                    <div id="errorMessage" class="error-message" style="display: none;"></div>
+                    <div id="successMessage" class="success-message" style="display: none;">
+                        ✓ Student added successfully!
+                    </div>
+                </section>
+
+                <!-- View Students Page -->
+                <section id="view-students" class="page">
+                    <div class="table-header">
+                        <h2>Student Records</h2>
+                        <p>View and manage all students</p>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table class="students-table">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Name</th>
+                                    <th>Roll Number</th>
+                                    <th colspan="3">Subjects</th>
+                                    <th>Percentage</th>
+                                    <th>Grade</th>
+                                    <th>Prediction</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentTableBody">
+                                <!-- Populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div id="emptyMessage" class="empty-message">
+                        No students added yet. <a href="#" class="nav-link" data-page="add-student">Add your first student</a>
+                    </div>
+                </section>
+
+                <!-- Analytics Page -->
+                <section id="analytics" class="page">
+                    <div class="dashboard-header">
+                        <h2>Advanced Analytics</h2>
+                        <p>Filter, Search, and Compare Students</p>
+                    </div>
+
+                    <!-- Search Section -->
+                    <div class="chart-box" style="margin-bottom: 2rem;">
+                        <h3>Search Student</h3>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <input type="text" id="searchStudent" placeholder="Search by name..." style="max-width: 400px; width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid var(--border-color);">
+                        </div>
+                        <div id="searchResults" style="margin-top: 1rem; display: none;">
+                            <table class="students-table">
+                                <tbody id="searchTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Filter by Student -->
+                    <div class="chart-box" style="margin-bottom: 2rem;">
+                        <h3>Filter by Student</h3>
+                        <div class="form-group" style="max-width: 400px;">
+                            <select id="filterStudentDropdown" style="width:100%; padding: 0.75rem; border-radius: 8px; border: 1px solid var(--border-color);">
+                                <option value="">Select a Student</option>
+                            </select>
+                        </div>
+                        <div id="studentFilterResult" style="display: none; margin-top: 1rem;">
+                            <canvas id="studentFilterChart" style="max-height: 300px;"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Filter by Subject -->
+                    <div class="chart-box" style="margin-bottom: 2rem;">
+                        <h3>Filter by Subject</h3>
+                        <div class="form-group" style="max-width: 400px;">
+                            <select id="filterSubjectDropdown" style="width:100%; padding: 0.75rem; border-radius: 8px; border: 1px solid var(--border-color);">
+                                <option value="">Select a Subject</option>
+                            </select>
+                        </div>
+                        <div id="subjectFilterResult" style="display: none; margin-top: 1rem;">
+                            <canvas id="subjectFilterChart" style="max-height: 300px;"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Compare Students -->
+                    <div class="chart-box" style="margin-bottom: 2rem;">
+                        <h3>Compare Students</h3>
+                        <p style="margin-bottom: 1rem; color: var(--text-light);">Select 2 or more students to compare their performance.</p>
+                        <div class="form-group">
+                            <select id="compareStudentsSelect" multiple style="width:100%; padding: 0.75rem; border-radius: 8px; border: 1px solid var(--border-color); min-height: 120px;">
+                                <!-- Options will be populated -->
+                            </select>
+                            <p style="font-size: 0.85rem; color: var(--text-light); margin-top: 0.5rem;">Hold Ctrl (Windows) or Cmd (Mac) to select multiple</p>
+                        </div>
+                        <button id="compareBtn" class="btn btn-primary" style="max-width: 200px;">Compare</button>
+                        <div id="compareResult" style="display: none; margin-top: 1rem;">
+                            <canvas id="compareChart" style="max-height: 300px;"></canvas>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
